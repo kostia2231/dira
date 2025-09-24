@@ -62,8 +62,12 @@ export default function Footer() {
                 <span className="important-word">{t("phoneLabel")}</span>
                 <br />
                 <span>
-                  <a href="tel:+4917621146010" className="underline-animation">
+                  <a href="https://wa.me/+4917621146010" className="underline-animation mr-2.5">
                     +49 ( 176 ) 21 14 6010
+                  </a>
+                  <span className="h-full border-r"></span>
+                  <a href="tel:03053799100" className="underline-animation ml-2.5">
+                    030 53799100
                   </a>
                 </span>
               </p>
