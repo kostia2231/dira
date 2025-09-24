@@ -37,8 +37,11 @@ export default function MobileMain() {
                 <p>{t("secondMobile")}</p>
               </div>
 
-              <div className="text-left px-5 uppercase p-5 rounded-[5px] bg-[rgba(44,67,102,1)] brightness-105 flex justify-between items-center w-full">
-                <div className="" onClick={onClick}>
+              <div
+                className="text-left px-5 uppercase p-5 rounded-[5px] bg-[rgba(44,67,102,1)] brightness-105 flex justify-between items-center w-full"
+                onClick={onClick}
+              >
+                <div className="">
                   <p>
                     {tBtn("titleAdvise")}
                   </p>
