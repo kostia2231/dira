@@ -11,6 +11,11 @@ gsap.registerPlugin(ScrollToPlugin);
 export default function MobileMain() {
   const t = useTranslations("slogan")
   const tBtn = useTranslations("buttons")
+
+  const onClick = () => {
+    window.open("https://calendly.com/dira-arbeitsvermittlung/30min")
+  }
+
   return (
     <>
       <div className="px-2.5 pb-2.5 hidden max-[600px]:block h-[100svh] text-[rgba(255,250,240,1)] border-b">
@@ -33,9 +38,9 @@ export default function MobileMain() {
               </div>
 
               <div className="text-left px-5 uppercase p-5 rounded-[5px] bg-[rgba(44,67,102,1)] brightness-105 flex justify-between items-center w-full">
-                <div className="">
+                <div className="" onClick={onClick}>
                   <p>
-                    {tBtn("titleBooking")}
+                    {tBtn("titleAdvise")}
                   </p>
                 </div>
                 <ArrowUp />

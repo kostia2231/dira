@@ -7,6 +7,9 @@ import Slogans from './Slogans'
 
 export default function GradientText() {
   const tBtn = useTranslations("buttons")
+  const onClick = () => {
+    window.open("https://calendly.com/dira-arbeitsvermittlung/30min")
+  }
 
   return (
     <>
@@ -17,6 +20,7 @@ export default function GradientText() {
         <div className="h-full mb-auto text-[24px] leading-[32px] w-fit bottom-50 z-11 text-[rgba(255,250,240,1)] font-semibold cursor-pointer"
         >
           <p
+            onClick={onClick}
             className="lineunder-light absolute opacity-50 hover:opacity-100 pb-[6px]">
             {tBtn("titleAdvise")}
           </p>

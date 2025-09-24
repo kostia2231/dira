@@ -11,6 +11,10 @@ import { useTranslations } from "next-intl"
 export default function Unternehmer() {
   const t = useTranslations("unternehmer")
 
+  const onClick = () => {
+    window.open("https://calendly.com/dira-arbeitsvermittlung/30min")
+  }
+
   return (
     <>
       <div className="border-t max-[600px]:hidden rounded">
@@ -47,7 +51,7 @@ export default function Unternehmer() {
             </TextAnimation>
           </div>
           <div className="px-5">
-            <ButtonSecond btnText={t("buttonBook")} />
+            <ButtonSecond btnText={t("buttonBook")} onClick={onClick} />
           </div>
         </div>
       </div>

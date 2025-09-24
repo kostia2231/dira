@@ -15,7 +15,7 @@ export default function Header() {
   const locale = parts[1] && locales.includes(parts[1]) ? parts[1] : undefined
 
   const onClick = () => {
-    window.open("https://calendly.com/loxonnron/30min")
+    window.open("https://calendly.com/dira-arbeitsvermittlung/30min")
   }
 
   const withLocale = (href: string) => (locale ? `/${locale}${href}` : href)

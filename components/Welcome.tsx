@@ -8,6 +8,9 @@ import { useTranslations } from "next-intl"
 export default function Welcome() {
   const t = useTranslations("welcome")
   const tBtn = useTranslations("buttons")
+  const onClick = () => {
+    window.open("https://calendly.com/dira-arbeitsvermittlung/30min")
+  }
 
   return (
     <>
@@ -50,7 +53,7 @@ export default function Welcome() {
             </TextAnimation>
 
             <div className="pr-5">
-              <ButtonSecond btnText={tBtn("titleAdvise")} />
+              <ButtonSecond btnText={tBtn("titleAdvise")} onClick={onClick} />
             </div>
           </div>
         </div>

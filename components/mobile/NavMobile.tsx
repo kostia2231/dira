@@ -10,6 +10,10 @@ import { menuSlide, scale, itemVariants, containerVariants } from "../../lib/ani
 import { useTranslations } from "next-intl"
 
 export default function NavMobile({ onCloseAction }: { onCloseAction: () => void }) {
+  const onClick = () => {
+    window.open("https://calendly.com/dira-arbeitsvermittlung/30min")
+  }
+
   const t = useTranslations("header")
   const btn = useTranslations("buttons")
 
@@ -35,10 +39,6 @@ export default function NavMobile({ onCloseAction }: { onCloseAction: () => void
     })
 
     router.push(href)
-  }
-
-  const openCalendly = () => {
-    window.open("https://calendly.com/loxonnron/30min")
   }
 
   useEffect(() => {
@@ -111,13 +111,7 @@ export default function NavMobile({ onCloseAction }: { onCloseAction: () => void
           </motion.div>
 
           <motion.div variants={itemVariants}>
-            <button
-              onClick={() => {
-                openCalendly()
-                onCloseAction()
-              }}
-              className="cursor-pointer important-word"
-            >
+            <button onClick={() => handleNavigation(withLocale("/unternehmer"))} className={linkClass("/unternehmer")}>
               {t("business")}
             </button>
           </motion.div>
@@ -136,7 +130,7 @@ export default function NavMobile({ onCloseAction }: { onCloseAction: () => void
         </motion.div>
 
         <div className="w-full pt-10 h-fit">
-          <ButtonSecond btnText={btn("titleBooking")} onClick={openCalendly} />
+          <ButtonSecond btnText={btn("titleBooking")} onClick={onClick} />
         </div>
       </div>
 
