@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import FacebookIcon from "./icons/Facebook";
 import InstagramIcon from "./icons/Instagram";
+import Link from "next/link";
 
 export default function Footer() {
   const t = useTranslations("footer");
@@ -139,18 +140,18 @@ export default function Footer() {
         </div>
         <div className="border-l  flex justify-between max-[600px]:flex-col">
           <div className="flex gap-5 max-[600px]:flex-col p-5">
-            <a
+            <Link
               href="/de/leitbild"
               className="underline-animation cursor-pointer"
             >
               {t("nav.mission")}
-            </a>
-            <a
+            </Link>
+            <Link
               href="/de/impressum-datenschutz"
               className="underline-animation cursor-pointer"
             >
               {t("nav.imprintPrivacy")}
-            </a>
+            </Link>
           </div>
           <div className="flex justify-center items-center p-5 max-[600px]:border-t">
             <p className="mr-auto">© 2025</p>
