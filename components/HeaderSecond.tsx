@@ -1,35 +1,39 @@
-"use client"
+"use client";
 
-import { useEffect, useRef } from "react"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { useTranslations } from "next-intl"
-import Logo from "./icons/LogoDiraDark"
-import ButtonMain from "./ButtonMain"
-import LanguageSwitcher from "./LanguageSwitcher"
-import gsap from "gsap"
+import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import Logo from "./icons/LogoDiraDark";
+import ButtonMain from "./ButtonMain";
+import LanguageSwitcher from "./LanguageSwitcher";
+import gsap from "gsap";
 
 export default function HeaderSecond() {
-  const t = useTranslations("header")
-  const locales = ["de", "ru", "ua"]
-  const path = usePathname()
-  const parts = path?.split("/") || []
-  const locale = parts[1] && locales.includes(parts[1]) ? parts[1] : undefined
+  const t = useTranslations("header");
+  const locales = ["de", "ru", "ua"];
+  const path = usePathname();
+  const parts = path?.split("/") || [];
+  const locale = parts[1] && locales.includes(parts[1]) ? parts[1] : undefined;
 
   const onClick = () => {
-    window.open("https://calendly.com/dira-arbeitsvermittlung/30min")
-  }
+    window.open("https://calendly.com/dira-arbeitsvermittlung/30min");
+  };
 
-  const withLocale = (href: string) => (locale ? `/${locale}${href}` : href)
+  const withLocale = (href: string) => (locale ? `/${locale}${href}` : href);
 
   const linkClass = (href: string) =>
-    `underline-animation ${path?.startsWith(withLocale(href)) ? "text-gray-500 transition-all duration-400" : ""}`
+    `underline-animation ${
+      path?.startsWith(withLocale(href))
+        ? "text-gray-500 transition-all duration-400"
+        : ""
+    }`;
 
-  const headerRef = useRef<HTMLElement>(null)
-  const topMarkerRef = useRef<HTMLDivElement>(null)
+  const headerRef = useRef<HTMLElement>(null);
+  const topMarkerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!topMarkerRef.current || !headerRef.current) return
+    if (!topMarkerRef.current || !headerRef.current) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -38,18 +42,18 @@ export default function HeaderSecond() {
           duration: 0.4,
           ease: "power4.out",
           pointerEvents: entry.isIntersecting ? "none" : "auto",
-        })
+        });
       },
       {
         threshold: 0,
         rootMargin: "-100px 0px 0px 0px",
-      },
-    )
+      }
+    );
 
-    observer.observe(topMarkerRef.current)
+    observer.observe(topMarkerRef.current);
 
-    return () => observer.disconnect()
-  }, [])
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
@@ -66,24 +70,35 @@ export default function HeaderSecond() {
         </Link>
 
         <nav className="flex gap-5 justify-center items-center text-[rgba(44,67,102,1)]">
-          <Link href={withLocale("/uber-uns")} className={linkClass("/uber-uns")}>
+          <Link
+            href={withLocale("/uber-uns")}
+            className={linkClass("/uber-uns")}
+          >
             {t("about")}
           </Link>
 
-          <Link href={withLocale("/coaching")} className={linkClass("/coaching")}>
+          <Link
+            href={withLocale("/coaching")}
+            className={linkClass("/coaching")}
+          >
             {t("coaching")}
           </Link>
 
-
-          <Link href={withLocale("/unternehmer")} className={linkClass("/unternehmer")}>
+          <Link
+            href={withLocale("/unternehmer")}
+            className={linkClass("/unternehmer")}
+          >
             {t("business")}
           </Link>
 
-          <Link href={withLocale("/jobangebote")} className={linkClass("/jobangebote")}>
+          <Link
+            href={withLocale("/jobangebote")}
+            className={linkClass("/jobangebote")}
+          >
             {t("jobs")}
           </Link>
 
-          <Link href={withLocale("/kontakte")} className={linkClass("/kontakte")}>
+          <Link href={"#footer"} className={linkClass("/kontakte")}>
             {t("contacts")}
           </Link>
 
@@ -97,5 +112,5 @@ export default function HeaderSecond() {
         </div>
       </header>
     </>
-  )
+  );
 }
