@@ -1,30 +1,43 @@
-"use client"
+"use client";
 
-import ButtonSecond from "./ButtonSecond"
-import TextAnimation from "./TextAnimation"
-import { useTranslations } from "next-intl"
-import { usePathname } from "next/navigation"
-import FacebookIcon from "./icons/Facebook"
-import InstagramIcon from "./icons/Instagram"
+import ButtonSecond from "./ButtonSecond";
+import TextAnimation from "./TextAnimation";
+import { useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
+import FacebookIcon from "./icons/Facebook";
+import InstagramIcon from "./icons/Instagram";
 
 export default function Footer() {
-  const t = useTranslations("footer")
+  const t = useTranslations("footer");
 
-  const path = usePathname()
-  const isContactPage = ["/de/kontakte", "/ru/kontakte", "/ua/kontakte"].includes(path)
+  const path = usePathname();
+  const isContactPage = [
+    "/de/kontakte",
+    "/ru/kontakte",
+    "/ua/kontakte",
+  ].includes(path);
 
   const onClick = () => {
-    window.open("https://maps.app.goo.gl/H1SEHTy8N4ME7sVX7")
-  }
+    window.open("https://maps.app.goo.gl/H1SEHTy8N4ME7sVX7");
+  };
 
   return (
     <>
-      <div id="footer" className={`${isContactPage ? "" : "border-t"} grid grid-cols-2 border-b max-[600px]:grid-cols-1 ${isContactPage ? "max-[600px]:mt-[73px]" : ""}`}>
+      <div
+        id="footer"
+        className={`${
+          isContactPage ? "" : "border-t"
+        } grid grid-cols-2 border-b max-[600px]:grid-cols-1 ${
+          isContactPage ? "max-[600px]:mt-[73px]" : ""
+        }`}
+      >
         <div>
           <div className="flex justify-between text-[rgba(44,67,102,1)]">
             <div className="p-5">
               <TextAnimation>
-                <p className="text-[75px] leading-[80px] max-[600px]:text-[28px] max-[600]:leading-[36px]">{t("contacts")}</p>
+                <p className="text-[75px] leading-[80px] max-[600px]:text-[28px] max-[600]:leading-[36px]">
+                  {t("contacts")}
+                </p>
               </TextAnimation>
             </div>
             {/* <div className="m-5 h-3.5 w-3.5 rounded-full bg-[rgb(14,41,94)]"></div> */}
@@ -44,10 +57,10 @@ export default function Footer() {
 
             <div className="py-5 pl-5">
               <TextAnimation>
-                <p className="text-[16px] leading-[24px] whitespace-pre-line"
+                <p
+                  className="text-[16px] leading-[24px] whitespace-pre-line"
                   dangerouslySetInnerHTML={{ __html: t("publicTransport") }}
-                >
-                </p>
+                ></p>
               </TextAnimation>
             </div>
           </div>
@@ -59,28 +72,21 @@ export default function Footer() {
           <div className="p-5 pb-0 border-t">
             <TextAnimation>
               <p>
-                <span className="important-word">{t("phoneLabel")}</span>
-                <br />
-                <span>
-                  <a href="https://wa.me/+4917621146010" className="underline-animation mr-2.5">
-                    +49 ( 176 ) 21 14 6010
-                  </a>
-                  <span className="h-full border-r"></span>
-                  <a href="tel:03053799100" className="underline-animation ml-2.5">
-                    030 53799100
-                  </a>
-                </span>
-              </p>
-            </TextAnimation>
-          </div>
-
-          <div className="p-5 pb-0 border-t">
-            <TextAnimation>
-              <p>
                 <span className="important-word">{t("coachingLabel")}</span>
                 <br />
                 <span>
-                  <a href="mailto:team.coaching@avbr.de" className="underline-animation">
+                  <a
+                    href="tel:03053799100"
+                    className="underline-animation mr-2.5"
+                  >
+                    030 53799100
+                  </a>
+                  <span className="h-full border-r max-[600px]:hidden"></span>
+                  <br className="min-[600px]:hidden" />
+                  <a
+                    href="mailto:team.coaching@avbr.de"
+                    className="underline-animation min-[600px]:ml-2.5"
+                  >
                     team.coaching@avbr.de
                   </a>
                 </span>
@@ -93,8 +99,20 @@ export default function Footer() {
               <p>
                 <span className="important-word">{t("jobPlacementLabel")}</span>
                 <br />
+                <span></span>
                 <span>
-                  <a href="mailto:job.vermittlung@avbr.de" className="underline-animation">
+                  <a
+                    href="https://wa.me/+4917621146010"
+                    className="underline-animation mr-2.5"
+                  >
+                    +49 ( 176 ) 21 14 6010
+                  </a>
+                  <span className="h-full border-r max-[600px]:hidden"></span>
+                  <br className="min-[600px]:hidden" />
+                  <a
+                    href="mailto:job.vermittlung@avbr.de"
+                    className="underline-animation min-[600px]:ml-2.5"
+                  >
                     job.vermittlung@avbr.de
                   </a>
                 </span>
@@ -108,19 +126,31 @@ export default function Footer() {
         <div className="p-5 flex gap-5 max-[600px]:flex-col">
           <a
             href="https://www.facebook.com/dira.arbeitsvermittlungCouchig/"
-            className="hover:opacity-50 cursor-pointer">
+            className="hover:opacity-50 cursor-pointer"
+          >
             <FacebookIcon size={20} />
           </a>
           <a
             href="https://www.instagram.com/diraarbeitsvermittlung/"
-            className="hover:opacity-50 cursor-pointer flex">
+            className="hover:opacity-50 cursor-pointer flex"
+          >
             <InstagramIcon size={20} />
           </a>
         </div>
         <div className="border-l  flex justify-between max-[600px]:flex-col">
           <div className="flex gap-5 max-[600px]:flex-col p-5">
-            <p className="underline-animation cursor-pointer">{t("nav.mission")}</p>
-            <p className="underline-animation cursor-pointer">{t("nav.imprintPrivacy")}</p>
+            <a
+              href="/de/leitbild"
+              className="underline-animation cursor-pointer"
+            >
+              {t("nav.mission")}
+            </a>
+            <a
+              href="/de/impressum-datenschutz"
+              className="underline-animation cursor-pointer"
+            >
+              {t("nav.imprintPrivacy")}
+            </a>
           </div>
           <div className="flex justify-center items-center p-5 max-[600px]:border-t">
             <p className="mr-auto">© 2025</p>
@@ -128,5 +158,5 @@ export default function Footer() {
         </div>
       </div>
     </>
-  )
+  );
 }
