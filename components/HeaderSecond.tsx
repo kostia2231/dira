@@ -16,6 +16,16 @@ export default function HeaderSecond() {
   const parts = path?.split("/") || [];
   const locale = parts[1] && locales.includes(parts[1]) ? parts[1] : undefined;
 
+  const handleSmoothScrollToFooter = (
+    event: React.MouseEvent<HTMLButtonElement | HTMLAnchorElement>
+  ) => {
+    event.preventDefault();
+    const footerElement = document.getElementById("footer");
+    if (footerElement) {
+      footerElement.scrollIntoView({ behavior: "smooth", block: "end" });
+    }
+  };
+
   const onClick = () => {
     window.open("https://calendly.com/dira-arbeitsvermittlung/30min");
   };
@@ -98,9 +108,12 @@ export default function HeaderSecond() {
             {t("jobs")}
           </Link>
 
-          <Link href={"#footer"} className={linkClass("/kontakte")}>
+          <button
+            onClick={handleSmoothScrollToFooter}
+            className={`cursor-pointer ${linkClass("/kontakte")}`}
+          >
             {t("contacts")}
-          </Link>
+          </button>
 
           <div>
             <LanguageSwitcher />
