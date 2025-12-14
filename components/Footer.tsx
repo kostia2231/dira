@@ -77,10 +77,10 @@ export default function Footer() {
                 <br />
                 <span>
                   <a
-                    href="tel:03053799100"
+                    href="https://wa.me/+4917621146010"
                     className="underline-animation mr-2.5"
                   >
-                    030 53799100
+                    +49 ( 176 ) 21 14 6010
                   </a>
                   <span className="h-full border-r max-[600px]:hidden"></span>
                   <br className="min-[600px]:hidden" />
@@ -103,10 +103,10 @@ export default function Footer() {
                 <span></span>
                 <span>
                   <a
-                    href="https://wa.me/+4917621146010"
+                    href="tel:03053799100"
                     className="underline-animation mr-2.5"
                   >
-                    +49 ( 176 ) 21 14 6010
+                    030 53799100
                   </a>
                   <span className="h-full border-r max-[600px]:hidden"></span>
                   <br className="min-[600px]:hidden" />
