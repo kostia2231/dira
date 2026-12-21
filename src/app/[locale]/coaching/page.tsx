@@ -4,6 +4,9 @@ import TextAnimation from "../../../../components/TextAnimation"
 import { useTranslations } from "next-intl"
 import Header from "../../../../components/HeaderSecond"
 import Revealer from "../../../../components/Revealer"
+import { pageMetadata } from "@/lib/seo"
+
+export const generateMetadata = pageMetadata("coaching")
 
 export default function CoachingPage() {
   const t = useTranslations("coachingPage")
@@ -19,7 +22,7 @@ export default function CoachingPage() {
 
             <div className="border-b p-5">
               <TextAnimation>
-                <p className="text-[80px] leading-[80px] max-[600px]:text-[28px] max-[600]:leading-[36px]">{t("headline")}</p>
+                <h1 className="text-[80px] leading-[80px] max-[600px]:text-[28px] max-[600]:leading-[36px]">{t("headline")}</h1>
               </TextAnimation>
             </div>
 

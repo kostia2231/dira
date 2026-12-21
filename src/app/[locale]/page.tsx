@@ -5,6 +5,9 @@ import GradientMain from "../../../three/GradientMain"
 import HeaderSecond from "../../../components/HeaderSecond"
 import Revealer from "../../../components/Revealer"
 import MobileMain from "../../../components/MobileMain"
+import { pageMetadata } from "@/lib/seo"
+
+export const generateMetadata = pageMetadata("home")
 
 export default function Home() {
   return <>

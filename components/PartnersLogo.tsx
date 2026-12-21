@@ -9,7 +9,7 @@ export default function PartnersLogo() {
         <div className=" m-auto w-full h-full items-center justify-center flex p-5">
           <Image
             src="/logos/Bundesagentur_für_Arbeit-Logo.svg"
-            alt="logo1"
+            alt="Bundesagentur für Arbeit"
             width={20}
             height={30}
             className="hover:opacity-100 transition-all duration-400 max-[600px]:h-7 h-12 w-auto"
@@ -19,7 +19,7 @@ export default function PartnersLogo() {
         <div className="border-l m-auto w-full h-full items-center justify-center flex p-5">
           <Image
             src="/logos/jobcenter_Logo.svg"
-            alt="logo1"
+            alt="Jobcenter"
             width={50}
             height={10}
             className="hover:opacity-100 transition-all duration-400 h-10 w-auto"
@@ -29,7 +29,7 @@ export default function PartnersLogo() {
         <div className="max-[600px]:border-t max-[600px]:col-span-2 max-[600px]:border-l-0 border-l m-auto w-full h-full items-center justify-center flex p-5">
           <Image
             src="/logos/RdA_3.avif"
-            alt="logo1"
+            alt="Ring der Arbeitsvermittler (RdA)"
             width={300}
             height={300}
             className="hover:opacity-100 transition-all duration-400 h-35 max-[600px]:h-30 w-auto"

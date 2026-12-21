@@ -17,7 +17,7 @@ export default function Welcome() {
       <div className="grid">
         <div className="border-b p-5 pt-2.5 max-[600px]:hidden">
           <TextAnimation>
-            <p
+            <h1
               className="text-[75px] leading-[80px] text-[rgba(44,67,102,1)] max-[600px]:text-[28px] max-[600]:leading-[36px]"
               dangerouslySetInnerHTML={{ __html: t("headline") }}
             />

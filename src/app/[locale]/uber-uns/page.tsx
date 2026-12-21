@@ -4,6 +4,9 @@ import ButtonSecond from "../../../../components/ButtonSecond"
 import Header from "../../../../components/HeaderSecond"
 import Footer from "../../../../components/Footer"
 import Revealer from "../../../../components/Revealer"
+import { pageMetadata } from "@/lib/seo"
+
+export const generateMetadata = pageMetadata("about")
 
 
 export default function UberUns() {
@@ -18,7 +21,7 @@ export default function UberUns() {
         <div className="grid">
           <div className="border-b p-5">
             <TextAnimation>
-              <p className="text-[75px] leading-[80px] max-[600px]:text-[28px] max-[600]:leading-[36px]">{t("why")}</p>
+              <h1 className="text-[75px] leading-[80px] max-[600px]:text-[28px] max-[600]:leading-[36px]">{t("why")}</h1>
             </TextAnimation>
           </div>
           <div className="grid grid-cols-2 max-[600px]:grid-cols-1 text-2xl max-[600px]:text-[16px] max-[600px]:leading-[24px]">

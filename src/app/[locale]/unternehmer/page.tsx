@@ -4,6 +4,9 @@ import TextAnimation from "../../../../components/TextAnimation"
 import { useTranslations } from "next-intl"
 import Header from "../../../../components/HeaderSecond"
 import Revealer from "../../../../components/Revealer"
+import { pageMetadata } from "@/lib/seo"
+
+export const generateMetadata = pageMetadata("business")
 
 export default function UnternehmerPage() {
   const t = useTranslations("coachingPage")

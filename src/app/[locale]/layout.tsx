@@ -6,6 +6,33 @@ import { Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import LanguageGate from "../../../components/LanguageGate";
+import type { Metadata } from "next";
+import {
+  HREFLANG,
+  SITE_NAME,
+  SITE_URL,
+  buildMetadata,
+  organizationJsonLd,
+} from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    ...buildMetadata(locale, "home"),
+    metadataBase: new URL(SITE_URL),
+    title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/favicon.png", type: "image/png" },
+      ],
+    },
+  };
+}
 
 const manrope = Manrope({
   variable: "--font-manrope-sans",
@@ -25,13 +52,14 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang={locale}>
-      <head>
-        <title>DIRA</title>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" type="image/png" href="/favicon.png" />
-      </head>
+    <html lang={HREFLANG[locale]}>
       <body className={`${manrope.variable} antialiased`} id="__next">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
         <NextIntlClientProvider>
           <Providers>
             <HeaderMobile />

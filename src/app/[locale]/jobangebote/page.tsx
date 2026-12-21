@@ -6,6 +6,9 @@ import TextAnimation from "../../../../components/TextAnimation"
 import Header from "../../../../components/HeaderSecond"
 import JustGradient from "../../../../three/JustGradient"
 import Revealer from "../../../../components/Revealer"
+import { pageMetadata } from "@/lib/seo"
+
+export const generateMetadata = pageMetadata("jobs")
 
 export default function Jobangebote() {
   const t = useTranslations("vacancies")
@@ -33,7 +36,7 @@ export default function Jobangebote() {
 
         <div className="border-y p-5">
           <TextAnimation>
-            <p className="text-[75px] leading-[80px] max-[600px]:text-[28px] max-[600]:leading-[36px]">{t("title")}</p>
+            <h1 className="text-[75px] leading-[80px] max-[600px]:text-[28px] max-[600]:leading-[36px]">{t("title")}</h1>
           </TextAnimation>
         </div>
 

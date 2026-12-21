@@ -1,5 +1,8 @@
 import Header from "../../../../components/HeaderSecond";
 import Revealer from "../../../../components/Revealer";
+import { pageMetadata } from "@/lib/seo"
+
+export const generateMetadata = pageMetadata("legal")
 
 export default function Kontakte() {
   return (
