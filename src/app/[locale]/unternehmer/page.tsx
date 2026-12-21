@@ -22,8 +22,8 @@ export default function UnternehmerPage() {
 
             <div className="border-b p-5">
               <TextAnimation>
-                <p className="text-[80px] leading-[80px] max-[600px]:text-[28px] max-[600]:leading-[36px]">
-                  Sie suchen Mitarbeitende, die nicht nur fachlich, sondern auch menschlich zu Ihrem Team passen?                </p>
+                <h1 className="text-[80px] leading-[80px] max-[600px]:text-[28px] max-[600]:leading-[36px]">
+                  Sie suchen Mitarbeitende, die nicht nur fachlich, sondern auch menschlich zu Ihrem Team passen?                </h1>
               </TextAnimation>
             </div>
 

@@ -19,6 +19,9 @@ export default function Footer() {
     "/ua/kontakte",
   ].includes(path);
 
+  // On the contact page this block is the page itself, so its title is the h1.
+  const ContactsTitle = isContactPage ? "h1" : "p";
+
   const onClick = () => {
     window.open("https://maps.app.goo.gl/H1SEHTy8N4ME7sVX7");
   };
@@ -37,9 +40,9 @@ export default function Footer() {
           <div className="flex justify-between text-[rgba(44,67,102,1)]">
             <div className="p-5">
               <TextAnimation>
-                <p className="text-[75px] leading-[80px] max-[600px]:text-[28px] max-[600]:leading-[36px]">
+                <ContactsTitle className="text-[75px] leading-[80px] max-[600px]:text-[28px] max-[600]:leading-[36px]">
                   {t("contacts")}
-                </p>
+                </ContactsTitle>
               </TextAnimation>
             </div>
             {/* <div className="m-5 h-3.5 w-3.5 rounded-full bg-[rgb(14,41,94)]"></div> */}
