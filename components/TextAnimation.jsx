@@ -140,7 +140,10 @@ export default function TextAnimation({
     transition: "opacity 0.15s",
   }
 
-  if (React.Children.count(children) === 1) {
+  // A single child can arrive from a Server Component as a lazy reference rather
+  // than a plain element (React does this when the page payload is large). Such a
+  // reference has no props and cannot be cloned, so it gets the wrapper below.
+  if (React.Children.count(children) === 1 && React.isValidElement(children)) {
     return React.cloneElement(children, {
       ref: containerRef,
       style: { ...children.props.style, ...style },
