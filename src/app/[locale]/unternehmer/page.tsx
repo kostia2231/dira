@@ -10,6 +10,7 @@ export const generateMetadata = pageMetadata("business")
 
 export default function UnternehmerPage() {
   const t = useTranslations("coachingPage")
+  const u = useTranslations("unternehmerPage")
   const btn = useTranslations("buttons")
 
   return (
@@ -23,7 +24,7 @@ export default function UnternehmerPage() {
             <div className="border-b p-5">
               <TextAnimation>
                 <h1 className="text-[80px] leading-[80px] max-[600px]:text-[28px] max-[600]:leading-[36px]">
-                  Sie suchen Mitarbeitende, die nicht nur fachlich, sondern auch menschlich zu Ihrem Team passen?                </h1>
+                  {u("headline")}                </h1>
               </TextAnimation>
             </div>
 
@@ -34,7 +35,7 @@ export default function UnternehmerPage() {
               <div className="border-l p-5">
                 <TextAnimation>
                   <p className=" text-gray-500">
-                    Dann sind Sie bei uns genau richtig. Wir sind keine gewöhnliche Arbeitsvermittlung – wir sind Ihre Partner für nachhaltige Personalgewinnung und individuelle Lösungen.
+                    {u("intro")}
                   </p>
                 </TextAnimation>
               </div>
@@ -45,7 +46,7 @@ export default function UnternehmerPage() {
               <div className="p-5">
                 <TextAnimation>
                   <p className="relative w-fit lineunder important-word">
-                    Passende Kandidaten
+                    {u("candidatesTitle")}
                   </p>
                 </TextAnimation>
               </div>
@@ -53,13 +54,13 @@ export default function UnternehmerPage() {
               <div className="border-l p-5">
                 <TextAnimation>
                   <p className="text-gray-500">
-                    Wir glauben an Qualität statt Quantität. Bei uns erhalten Sie keine beliebigen Profile – sondern gezielt ausgewählte Fach- und Hilfskräfte, die zu Ihrem Anforderungsprofil und zu Ihrer Unternehmenskultur passen.
+                    {u("candidatesText1")}
                   </p>
                 </TextAnimation>
                 <br />
                 <TextAnimation>
                   <p className="text-gray-500">
-                    Ob gewerbliche Hilfskräfte, kaufmännische Mitarbeiter oder Fachkräfte mit IT- oder Pflegehintergrund – wir finden die richtigen Menschen für Ihre offenen Stellen.
+                    {u("candidatesText2")}
                   </p>
                 </TextAnimation>
               </div>
@@ -69,7 +70,7 @@ export default function UnternehmerPage() {
               <div className="p-5">
                 <TextAnimation>
                   <p className="relative w-fit lineunder important-word">
-                    Direkt. Persönlich. Transparent.
+                    {u("directTitle")}
                   </p>
                 </TextAnimation>
               </div>
@@ -79,13 +80,13 @@ export default function UnternehmerPage() {
                 <div className="p-5">
                   <TextAnimation>
                     <p>
-                      Wir begleiten Sie durch den gesamten Vermittlungsprozess: vom ersten Gespräch bis zur erfolgreichen Einarbeitung Ihrer neuen Mitarbeitenden.
+                      {u("directText1")}
                     </p>
                   </TextAnimation>
                   <br />
                   <TextAnimation>
                     <p>
-                      Schnell, verbindlich, immer auf Augenhöhe. Sie haben immer einen festen Ansprechpartner – keine Warteschleifen, keine Umwege.
+                      {u("directText2")}
                     </p>
                   </TextAnimation>
                 </div>
@@ -95,7 +96,7 @@ export default function UnternehmerPage() {
             <div className="border-y p-5">
               <TextAnimation>
                 <p className="text-[75px] leading-[80px] max-[600px]:text-[28px] max-[600]:leading-[36px]">
-                  Wir denken Personalentwicklung weiter.
+                  {u("headline2")}
                 </p>
               </TextAnimation>
             </div>
@@ -108,13 +109,13 @@ export default function UnternehmerPage() {
                   <div>
                     <TextAnimation>
                       <p>
-                        Veränderungen im Unternehmen? Neue Teams? Interne Herausforderungen?
+                        {u("changeText1")}
                       </p>
                     </TextAnimation>
                     <br />
                     <TextAnimation>
                       <p>
-                        Mit unserer praxisnahen Unternehmensberatung unterstützen wir Sie auch über die Vermittlung hinaus:
+                        {u("changeText2")}
                       </p>
                     </TextAnimation>
                   </div>

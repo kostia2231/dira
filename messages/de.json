@@ -163,5 +163,18 @@
     "sectionText1": "Du suchst nicht irgendeinen Job, sondern eine Aufgabe mit Perspektive?",
     "sectionText2": "Wir bringen dich mit Arbeitgebern zusammen, die genau dich suchen.",
     "sectionText3": "Ob <span class=\"important-word\">Lager</span>, <span class=\"important-word\">Pflege</span>, <span class=\"important-word\">Büro</span>, <span class=\"important-word\">Technik</span> oder <span class=\"important-word\">Gastronomie</span> – unsere Stellenangebote sind vielfältig, aktuell und auf deine Qualifikation abgestimmt. Mit persönlicher Beratung, Bewerbungscoaching und gezielter Vorbereitung begleiten wir dich auf dem Weg zur passenden Stelle.<br /> <br /> <span class=\"important-word\">Schau regelmäßig vorbei – dein neuer Job könnte schon morgen hier stehen.</span>"
+  },
+  "unternehmerPage": {
+    "headline": "Sie suchen Mitarbeitende, die nicht nur fachlich, sondern auch menschlich zu Ihrem Team passen?",
+    "intro": "Dann sind Sie bei uns genau richtig. Wir sind keine gewöhnliche Arbeitsvermittlung – wir sind Ihre Partner für nachhaltige Personalgewinnung und individuelle Lösungen.",
+    "candidatesTitle": "Passende Kandidaten",
+    "candidatesText1": "Wir glauben an Qualität statt Quantität. Bei uns erhalten Sie keine beliebigen Profile – sondern gezielt ausgewählte Fach- und Hilfskräfte, die zu Ihrem Anforderungsprofil und zu Ihrer Unternehmenskultur passen.",
+    "candidatesText2": "Ob gewerbliche Hilfskräfte, kaufmännische Mitarbeiter oder Fachkräfte mit IT- oder Pflegehintergrund – wir finden die richtigen Menschen für Ihre offenen Stellen.",
+    "directTitle": "Direkt. Persönlich. Transparent.",
+    "directText1": "Wir begleiten Sie durch den gesamten Vermittlungsprozess: vom ersten Gespräch bis zur erfolgreichen Einarbeitung Ihrer neuen Mitarbeitenden.",
+    "directText2": "Schnell, verbindlich, immer auf Augenhöhe. Sie haben immer einen festen Ansprechpartner – keine Warteschleifen, keine Umwege.",
+    "headline2": "Wir denken Personalentwicklung weiter.",
+    "changeText1": "Veränderungen im Unternehmen? Neue Teams? Interne Herausforderungen?",
+    "changeText2": "Mit unserer praxisnahen Unternehmensberatung unterstützen wir Sie auch über die Vermittlung hinaus:"
   }
 }
