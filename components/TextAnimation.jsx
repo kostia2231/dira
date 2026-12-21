@@ -55,6 +55,9 @@ export default function TextAnimation({
             const split = SplitText.create(e, {
               type: "lines",
               linesClass: "line",
+              // Lines stay readable as plain text; the default adds an aria-label
+              // to <p>/<div>, which is not allowed on elements without a role.
+              aria: "none",
             })
 
             splitRef.current.push(split)

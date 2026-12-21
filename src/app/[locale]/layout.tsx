@@ -65,7 +65,7 @@ export default async function RootLayout({
           <Providers>
             <HeaderMobile />
             <LanguageGate />
-            {children}
+            <main className="contents">{children}</main>
           </Providers>
         </NextIntlClientProvider>
       </body>

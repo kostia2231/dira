@@ -32,10 +32,6 @@ export const PAGES = {
 
 export type PageKey = keyof typeof PAGES;
 
-// Pages whose text exists only in German: every locale points to the German URL
-// so search engines don't index the same German text three times.
-export const GERMAN_ONLY: readonly PageKey[] = ["mission", "legal"];
-
 type Texts = { title: string; description: string };
 
 const TEXTS: Record<PageKey, Record<Locale, Texts>> = {
@@ -148,14 +144,14 @@ const TEXTS: Record<PageKey, Record<Locale, Texts>> = {
         "Leitbild: Werte, Grundsätze und gemeinsame Ziele in der privaten Arbeitsvermittlung.",
     },
     ru: {
-      title: "Leitbild – принципы работы",
+      title: "Миссия и принципы",
       description:
-        "Leitbild: ценности, принципы и общие цели в сфере частного трудоустройства (текст на немецком языке).",
+        "Миссия: ценности, принципы и общие цели в сфере частного трудоустройства.",
     },
     ua: {
-      title: "Leitbild – принципи роботи",
+      title: "Місія та принципи",
       description:
-        "Leitbild: цінності, принципи та спільні цілі у сфері приватного працевлаштування (текст німецькою мовою).",
+        "Місія: цінності, принципи та спільні цілі у сфері приватного працевлаштування.",
     },
   },
   legal: {
@@ -197,17 +193,14 @@ export function languageAlternates(page: PageKey) {
 export function buildMetadata(localeParam: string, page: PageKey): Metadata {
   const locale = asLocale(localeParam);
   const { title, description } = TEXTS[page][locale];
-  const germanOnly = GERMAN_ONLY.includes(page);
-  const url = pageUrl(germanOnly ? routing.defaultLocale : locale, page);
+  const url = pageUrl(locale, page);
   // The home title already carries the brand; other pages get " | DIRA" from the layout template.
   const fullTitle = page === "home" ? title : `${title} | ${SITE_NAME}`;
 
   return {
     title: page === "home" ? { absolute: title } : title,
     description,
-    alternates: germanOnly
-      ? { canonical: url }
-      : { canonical: url, languages: languageAlternates(page) },
+    alternates: { canonical: url, languages: languageAlternates(page) },
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
