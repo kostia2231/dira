@@ -32,6 +32,10 @@ export const PAGES = {
 
 export type PageKey = keyof typeof PAGES;
 
+// Pages whose text exists only in German: every locale points to the German URL
+// so search engines don't index the same German text three times.
+export const GERMAN_ONLY: readonly PageKey[] = ["mission", "legal"];
+
 type Texts = { title: string; description: string };
 
 const TEXTS: Record<PageKey, Record<Locale, Texts>> = {
@@ -141,17 +145,17 @@ const TEXTS: Record<PageKey, Record<Locale, Texts>> = {
     de: {
       title: "Leitbild",
       description:
-        "Unser Leitbild: die Werte und Qualitätsstandards, nach denen DIRA als private Arbeitsvermittlung in Berlin arbeitet.",
+        "Leitbild: Werte, Grundsätze und gemeinsame Ziele in der privaten Arbeitsvermittlung.",
     },
     ru: {
-      title: "Наши принципы",
+      title: "Leitbild – принципы работы",
       description:
-        "Наши принципы: ценности и стандарты качества, по которым работает DIRA – частное агентство по трудоустройству в Берлине.",
+        "Leitbild: ценности, принципы и общие цели в сфере частного трудоустройства (текст на немецком языке).",
     },
     ua: {
-      title: "Наші принципи",
+      title: "Leitbild – принципи роботи",
       description:
-        "Наші принципи: цінності та стандарти якості, за якими працює DIRA – приватна агенція з працевлаштування в Берліні.",
+        "Leitbild: цінності, принципи та спільні цілі у сфері приватного працевлаштування (текст німецькою мовою).",
     },
   },
   legal: {
@@ -193,14 +197,17 @@ export function languageAlternates(page: PageKey) {
 export function buildMetadata(localeParam: string, page: PageKey): Metadata {
   const locale = asLocale(localeParam);
   const { title, description } = TEXTS[page][locale];
-  const url = pageUrl(locale, page);
+  const germanOnly = GERMAN_ONLY.includes(page);
+  const url = pageUrl(germanOnly ? routing.defaultLocale : locale, page);
   // The home title already carries the brand; other pages get " | DIRA" from the layout template.
   const fullTitle = page === "home" ? title : `${title} | ${SITE_NAME}`;
 
   return {
     title: page === "home" ? { absolute: title } : title,
     description,
-    alternates: { canonical: url, languages: languageAlternates(page) },
+    alternates: germanOnly
+      ? { canonical: url }
+      : { canonical: url, languages: languageAlternates(page) },
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
@@ -255,4 +262,12 @@ export const organizationJsonLd = {
     "https://www.instagram.com/diraarbeitsvermittlung/",
     "https://www.facebook.com/dira.arbeitsvermittlungCouchig/",
   ],
+};
+
+export const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  alternateName: ["D.I.R.A. – Arbeitsvermittlung", "DIRA Arbeitsvermittlung"],
+  url: SITE_URL,
 };

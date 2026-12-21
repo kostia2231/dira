@@ -1,22 +1,20 @@
+import Footer from "../../../../components/Footer";
 import Header from "../../../../components/HeaderSecond";
 import Revealer from "../../../../components/Revealer";
 import { pageMetadata } from "@/lib/seo"
 
 export const generateMetadata = pageMetadata("mission")
 
-export default function Kontakte() {
+export default function Leitbild() {
   return (
     <>
       <Revealer />
       <Header />
-      <div className="p-5 text-gray-500 min-[600px]:w-[50vw] max-[600px]:pt-25">
+      <div className="text-page p-5 pb-20 text-gray-500 min-[600px]:w-[50vw] max-[600px]:pt-25">
         <h1>
-          <strong>
-            Wir sind der Berufsverband privater Arbeitsvermittler und
-            Arbeitsmarktdienstleister.
-          </strong>
+          Wir sind der Berufsverband privater Arbeitsvermittler und
+          Arbeitsmarktdienstleister.
         </h1>
-        <br />
         <p>
           Wir sind ein Verband von Arbeitsmarktakteuren und setzen uns dafür
           ein, die Interessen unserer Mitglieder bei der Erbringung von
@@ -29,12 +27,10 @@ export default function Kontakte() {
           und Partner für Arbeitsuchende, Arbeitnehmer, Arbeitgeber und der
           Institutionen des Arbeitsmarktes.
         </p>
-        <br />
         <p>
           Unser Verband versteht sich als Vertreter der Interessen seiner
           Mitglieder gegenüber Politik, Wirtschaft und Verwaltung.
         </p>
-        <br />
         <p>
           Wir sind ein Netzwerk von Arbeitsmarktakteuren und pflegen einen
           partnerschaftlichen und kooperativen Umgang untereinander. Dabei
@@ -45,7 +41,6 @@ export default function Kontakte() {
           Kompetenzen unter Beachtung der gesetzlichen Rahmenbedingungen zur
           Verfügung.
         </p>
-        <br />
         <p>
           Wir fördern die Entwicklung neuer Dienstleistungen und die
           Erschließung neuer Handlungsfelder für unsere Mitglieder. Eine hohe
@@ -57,31 +52,31 @@ export default function Kontakte() {
           wir unseren Erfahrungsschatz weitergeben und uns gemeinsam
           weiterentwickeln.
         </p>
-        <br />
         <p>
           <strong>Unsere gemeinsamen Ziele:</strong>
         </p>
         <ul>
           <li>
-            - Durch intensive Kooperationen fördern wir die Erbringung
+            Durch intensive Kooperationen fördern wir die Erbringung
             qualitativ hochwertiger Dienstleistungen.
           </li>
           <li>
-            - Die so geschaffenen Synergien am Arbeitsmarkt tragen zum
+            Die so geschaffenen Synergien am Arbeitsmarkt tragen zum
             wirtschaftlichen Erfolg unserer Mitglieder und deren Kunden bei.
           </li>
-          <li>- Interessenvertretung der Mitglieder und deren Kunden.</li>
+          <li>Interessenvertretung der Mitglieder und deren Kunden.</li>
           <li>
-            - Mitwirkung bei der Gestaltung der Arbeitsmarktpolitik,
+            Mitwirkung bei der Gestaltung der Arbeitsmarktpolitik,
             zielgerichtete Kontakte mit politischen Entscheidungsträgern auf
             regionaler und auf Bundesebene und mit anderen Arbeitsmarktakteuren.
           </li>
-          <li>- Einsatz für Wettbewerbsgleichheit.</li>
+          <li>Einsatz für Wettbewerbsgleichheit.</li>
           <li>
-            - Mitwirkung bei der Lösung der Herausforderungen des Arbeitsmarktes
+            Mitwirkung bei der Lösung der Herausforderungen des Arbeitsmarktes
           </li>
         </ul>
       </div>
+      <Footer />
     </>
   );
 }

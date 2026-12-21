@@ -13,6 +13,7 @@ import {
   SITE_URL,
   buildMetadata,
   organizationJsonLd,
+  websiteJsonLd,
 } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -57,7 +58,7 @@ export default async function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
+            __html: JSON.stringify([websiteJsonLd, organizationJsonLd]),
           }}
         />
         <NextIntlClientProvider>

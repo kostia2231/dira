@@ -2,7 +2,7 @@
 
 import ButtonSecond from "./ButtonSecond";
 import TextAnimation from "./TextAnimation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import FacebookIcon from "./icons/Facebook";
 import InstagramIcon from "./icons/Instagram";
@@ -10,6 +10,7 @@ import Link from "next/link";
 
 export default function Footer() {
   const t = useTranslations("footer");
+  const locale = useLocale();
 
   const path = usePathname();
   const isContactPage = [
@@ -141,20 +142,20 @@ export default function Footer() {
         <div className="border-l  flex justify-between max-[600px]:flex-col">
           <div className="flex gap-5 max-[600px]:flex-col p-5">
             <Link
-              href="/de/leitbild"
+              href={`/${locale}/leitbild`}
               className="underline-animation cursor-pointer"
             >
               {t("nav.mission")}
             </Link>
             <Link
-              href="/de/impressum-datenschutz"
+              href={`/${locale}/impressum-datenschutz`}
               className="underline-animation cursor-pointer"
             >
               {t("nav.imprintPrivacy")}
             </Link>
           </div>
           <div className="flex justify-center items-center p-5 max-[600px]:border-t">
-            <p className="mr-auto">© 2025</p>
+            <p className="mr-auto">© {new Date().getFullYear()}</p>
           </div>
         </div>
       </div>
