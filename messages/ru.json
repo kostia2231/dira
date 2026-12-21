@@ -10,7 +10,7 @@
         "description": "от/ в час"
       },
       "finance": {
-        "title": "Бухгалтерия и обслуживание клиентов",
+        "title": "Зарплатная и финансовая бухгалтерия",
         "description": "от/ в час"
       },
       "sales": {
@@ -30,7 +30,7 @@
         "description": "от/ в час"
       },
       "kitchen": {
-        "title": "Гастрономия и бар",
+        "title": "Гастрономия и кухня",
         "description": "от/ в час"
       }
     }
@@ -61,7 +61,7 @@
     "path": "Ваш путь",
     "headline": "Добро пожаловать<br/>в агентство по трудоустройству<br/>с сердцем и пониманием",
     "leftColumn": {
-      "since": "Более {count}-ти лет",
+      "since": "Более {count} лет",
       "count": "20"
     },
     "rightColumn": {
@@ -94,7 +94,7 @@
     "buttonMap": "Открыть Карту",
     "phoneLabel": "Телефон",
     "coachingLabel": "Коучинг",
-    "jobPlacementLabel": "Подбор персонала",
+    "jobPlacementLabel": "Трудоустройство",
     "nav": {
       "startpage": "Главная",
       "about": "О Нас",
