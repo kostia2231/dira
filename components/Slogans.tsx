@@ -8,6 +8,8 @@ import { useTranslations } from "next-intl"
 const SLOGAN_KEYS = ["first", "second", "third"] as const
 const INTERVAL_MS = 5000
 const ROLL_SECONDS = 1.1
+// Opacity changes faster than the movement, so the two texts overlap only briefly.
+const FADE_SECONDS = 0.5
 
 export default function Slogans() {
   const t = useTranslations("welcome")
@@ -42,27 +44,44 @@ export default function Slogans() {
       }
 
       const isFirst = previous === null
+      const delay = isFirst ? 0.2 : 0
       gsap.fromTo(
         current,
-        { yPercent: 100, autoAlpha: 0 },
+        { yPercent: 100 },
         {
           yPercent: 0,
-          autoAlpha: 1,
           duration: ROLL_SECONDS,
           ease: isFirst ? "power4.out" : "power3.inOut",
-          delay: isFirst ? 0.2 : 0,
+          delay,
+        },
+      )
+      gsap.fromTo(
+        current,
+        { autoAlpha: 0 },
+        {
+          autoAlpha: 1,
+          duration: FADE_SECONDS,
+          ease: "power1.out",
+          // The new text starts to show once the old one is mostly gone.
+          delay: isFirst ? delay : (ROLL_SECONDS - FADE_SECONDS) / 2,
         },
       )
 
-      if (previousRef.current) {
+      const leaving = previousRef.current
+      if (leaving) {
         gsap.fromTo(
-          previousRef.current,
-          { yPercent: 0, autoAlpha: 1 },
+          leaving,
+          { yPercent: 0 },
+          { yPercent: -100, duration: ROLL_SECONDS, ease: "power3.inOut" },
+        )
+        gsap.fromTo(
+          leaving,
+          { autoAlpha: 1 },
           {
-            yPercent: -100,
             autoAlpha: 0,
-            duration: ROLL_SECONDS,
-            ease: "power3.inOut",
+            duration: FADE_SECONDS,
+            ease: "power1.in",
+            delay: (ROLL_SECONDS - FADE_SECONDS) / 4,
           },
         )
       }
